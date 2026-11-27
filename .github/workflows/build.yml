@@ -34,3 +34,21 @@ jobs:
         with:
           name: HyperLegendCloud-release
           path: app/build/outputs/apk/release/app-release.apk
+
+      - name: Prepare release APK
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: cp app/build/outputs/apk/release/app-release.apk "HyperLegendCloud-${GITHUB_REF_NAME}.apk"
+
+      - name: Publish GitHub release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "HyperLegendCloud ${{ github.ref_name }}"
+          files: HyperLegendCloud-*.apk
+          body: |
+            LSPosed (libxposed API 101/102) module activating **Essential Moment** (`XM_LEGEND`, default) or **Leica Essential** (`LEICA`) cloud edit UI in `com.miui.mediaeditor` on Xiaomi 17 Ultra (`nezha`).
+
+            - Verified against 17 Ultra Media Editor `2.10.43.0.6` and 18 Pro Media Editor `2.10.40.7`.
+            - Scope: `com.miui.mediaeditor`
+            - Switch mode at runtime via `adb shell setprop debug.hyperlegend.mode leica` or `xm`, then force-stop `com.miui.mediaeditor` and `com.miui.gallery`.
+            - See `docs/findings.md` for full static analysis and flag documentation.
