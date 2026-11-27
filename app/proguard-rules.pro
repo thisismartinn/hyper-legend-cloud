@@ -1,0 +1,2 @@
+-keep class io.martin.hyperlegendcloud.ModuleMain { *; }
+-dontwarn io.github.libxposed.**

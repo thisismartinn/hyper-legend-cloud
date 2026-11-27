@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hyper Legend Cloud</string>
+    <string name="module_description">Activates Leica Essential Cloud / Essential Moment cloud edit UI in Xiaomi Media Editor on Xiaomi 17 Ultra (LSPosed API 102).</string>
+</resources>
